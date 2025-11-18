@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遺產稅新手懶人包</title>
+    <!-- 使用 Tailwind CSS 提升設計質感與響應式能力 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .cover {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .nav-item {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+        }
+        .chapter {
+            display: none;
+            padding: 2rem;
+        }
+        .chapter.active {
+            display: block;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        .warning-box {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+        }
+        .tip-box {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+        }
+        .tax-table th {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 封面 -->
+        <div class="cover rounded-t-xl">
+            <div class="text-6xl mb-4">💎</div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mb-3">遺產的遠見與溫柔</h1>
+            <p class="text-xl sm:text-2xl font-light opacity-80 mb-6">家族財富首席設計師的規劃指南</p>
+            <p class="text-sm opacity-60">2025年最新稅務與法律策略</p>
+        </div>
+
+        <!-- 導航選單 -->
+        <div class="navigation bg-gray-50 p-4 border-b-4 border-indigo-500 sticky top-0 z-10">
+            <div class="text-lg font-bold text-gray-800 mb-3">📚 電子書目錄</div>
+            <div class="nav-list flex flex-wrap gap-2 text-sm">
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('basic', this)">1. 基本概念</div>
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('calculation', this)">2. 計算與視同遺產</div>
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('exemption', this)">3. 免稅額與扣除額</div>
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('planning', this)">4. 傳承工具與風險</div>
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('legacy', this)">5. 繼承與法律限制</div>
+                <div class="nav-item bg-white text-gray-700 py-2 px-4 rounded-full shadow-md hover:bg-indigo-600 hover:text-white" onclick="showChapter('action', this)">6. 行動清單</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- 第一章：基本概念 -->
+            <div class="chapter" id="basic">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    1. 遺產稅基本概念與稅率
+                </h2>
+
+                <div class="mb-8 p-6 rounded-xl highlight-box text-white">
+                    <h3 class="text-xl font-semibold mb-3">💡 申報時限與法律壓力</h3>
+                    <p class="font-bold text-lg">⚠️ 死亡日起 6 個月內必須申報！</p>
+                    <p class="text-sm opacity-80 mt-2">如有正當理由可申請延長，最長不得超過 3 個月。未完稅的財產將被鎖定，無法過戶或動用，這正是造成子女被迫變賣資產的最大壓力來源。</p>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-4">遺產稅稅率表 (三級累進)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="tax-table w-full rounded-xl shadow-lg">
+                            <thead>
+                                <tr>
+                                    <th class="p-3 text-left rounded-tl-xl">課稅遺產淨額</th>
+                                    <th class="p-3 text-left">稅率</th>
+                                    <th class="p-3 text-left rounded-tr-xl">累進差額</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-3">5,000 萬元以下</td>
+                                    <td class="p-3 text-green-600 font-bold">10%</td>
+                                    <td class="p-3">0</td>
+                                </tr>
+                                <tr class="border-b bg-gray-50">
+                                    <td class="p-3">5,000 萬元至 1 億元</td>
+                                    <td class="p-3 text-yellow-600 font-bold">15%</td>
+                                    <td class="p-3">250 萬元</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">1 億元以上</td>
+                                    <td class="p-3 text-red-600 font-bold">20%</td>
+                                    <td class="p-3">750 萬元</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二章：計算與視同遺產 -->
+            <div class="chapter" id="calculation">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    2. 遺產計算與「視同遺產」的風險
+                </h2>
+                
+                <div class="mb-8 p-6 rounded-xl bg-indigo-50 border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-semibold text-indigo-800 mb-3">🧮 核心計算公式</h3>
+                    <div class="text-center font-mono text-lg p-3 bg-white rounded-lg shadow-inner">
+                        遺產稅 = (遺產總額 - 免稅額 - 扣除額) × 稅率 - 累進差額
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-4">🚨 規劃的陷阱：視同遺產</h3>
+                    <p class="text-gray-600 mb-3">即使財產不在您名下，但若符合以下情況，仍會被國稅局視為遺產課稅：</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl warning-box">
+                            <h4 class="text-lg font-bold text-red-700 mb-2">1. 死亡前兩年內贈與</h4>
+                            <p class="text-sm text-red-600">不論贈與給配偶或子女，只要在死亡前兩年內贈與的財產，都必須**全額**併入遺產總額課稅。</p>
+                        </div>
+                        <div class="p-4 rounded-xl warning-box">
+                            <h4 class="text-lg font-bold text-red-700 mb-2">2. 信託資產 (自益信託)</h4>
+                            <p class="text-sm text-red-600">委託人（您）將財產交付信託，但指定自己為受益人，當您身故時，信託資產仍會**全額**計入遺產總額課稅。</p>
+                        </div>
+                        <div class="p-4 rounded-xl warning-box col-span-1 md:col-span-2">
+                            <h4 class="text-lg font-bold text-red-700 mb-2">3. 保險實質課稅風險</h4>
+                            <p class="text-sm text-red-600">雖然保險理賠金通常不計入遺產，但若投保行為具備**「重病、高齡、鉅額、短期、躉繳、舉債」**等八大特徵，國稅局可能認定為規避遺產稅，將理賠金**併入遺產課稅**。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第三章：免稅額與扣除額 -->
+            <div class="chapter" id="exemption">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    3. 免稅額與扣除額 (2025年版)
+                </h2>
+
+                <div class="mb-8 p-6 rounded-xl highlight-box text-white">
+                    <h3 class="text-2xl font-extrabold mb-3">基本免稅額：NT$ 1,333 萬元</h3>
+                    <p class="text-sm opacity-80">每位被繼承人皆可享有此額度。</p>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-4">主要扣除項目 (部分數據為預估值)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="tax-table w-full rounded-xl shadow-lg">
+                            <thead>
+                                <tr>
+                                    <th class="p-3 text-left rounded-tl-xl">項目</th>
+                                    <th class="p-3 text-left">扣除額 (約)</th>
+                                    <th class="p-3 text-left rounded-tr-xl">備註</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-3">配偶扣除額</td>
+                                    <td class="p-3 font-bold">493 萬元</td>
+                                    <td class="p-3">配偶可享有</td>
+                                </tr>
+                                <tr class="border-b bg-gray-50">
+                                    <td class="p-3">喪葬費扣除額</td>
+                                    <td class="p-3 font-bold">123 萬元</td>
+                                    <td class="p-3">定額扣除</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-3">子女扣除額 (每人)</td>
+                                    <td class="p-3 font-bold">50 萬元</td>
+                                    <td class="p-3">未滿 20 歲者可按年齡加計</td>
+                                </tr>
+                                <tr class="border-b bg-gray-50">
+                                    <td class="p-3">父母扣除額 (每人)</td>
+                                    <td class="p-3 font-bold">123 萬元</td>
+                                    <td class="p-3"></td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-3">重度身心障礙 (每人)</td>
+                                    <td class="p-3 font-bold">679 萬元</td>
+                                    <td class="p-3"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第四章：傳承工具與風險 -->
+            <div class="chapter" id="planning">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    4. 傳承工具：愛與智慧的三重支柱
+                </h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 支柱一：保險 -->
+                    <div class="p-6 rounded-xl bg-green-50 border-l-4 border-green-500 shadow-md">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">🛡️ 支柱一：保險 (流動性)</h3>
+                        <p class="font-semibold text-gray-700 mb-2">核心價值：避免愛被凍結</p>
+                        <ul class="list-disc ml-5 text-sm text-gray-600 space-y-1">
+                            <li>**作用：** 預留**免稅的、乾淨的現金流**給繼承人繳納遺產稅。</li>
+                            <li>**風險：** 需避開**實質課稅八大樣態**（重病、短期、鉅額躉繳）。</li>
+                            <li>**安全配置：** 父母將現金贈與子女（利用 244 萬免稅額），由**子女擔任要保人**繳費。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 支柱二：遺囑 -->
+                    <div class="p-6 rounded-xl bg-blue-50 border-l-4 border-blue-500 shadow-md">
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">📝 支柱二：遺囑 (公平性)</h3>
+                        <p class="font-semibold text-gray-700 mb-2">核心價值：讓愛被看見</p>
+                        <ul class="list-disc ml-5 text-sm text-gray-600 space-y-1">
+                            <li>**作用：** 將您的自由意志最大化，**精準分配**剩餘份額。</li>
+                            <li>**限制：** 無法排除**特留分**，只能將不滿意的繼承人份額**降到最低**。</li>
+                            <li>**關鍵：** 指定**遺囑執行人**，確保遺產處理過程不會因繼承人爭執而中斷。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 支柱三：信託 -->
+                    <div class="p-6 rounded-xl bg-purple-50 border-l-4 border-purple-500 shadow-md">
+                        <h3 class="text-xl font-bold text-purple-700 mb-3">🏰 支柱三：信託 (共識性)</h3>
+                        <p class="font-semibold text-gray-700 mb-2">核心價值：確保愛被延續</p>
+                        <ul class="list-disc ml-5 text-sm text-gray-600 space-y-1">
+                            <li>**作用：** 資產的**長期監管、防敗家、債務隔離**。</li>
+                            <li>**限制：** 台灣自益信託仍會**計入遺產**課稅。</li>
+                            <li>**策略：** 價值在於「用金錢買時間」，確保財富**分期、帶條件**給予，而非一次性交付。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第五章：繼承與法律限制 -->
+            <div class="chapter" id="legacy">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    5. 繼承與法律限制：特留分與資產處分
+                </h2>
+                
+                <div class="mb-8 p-6 rounded-xl bg-red-50 border-l-4 border-red-600">
+                    <h3 class="text-xl font-semibold text-red-700 mb-3">特留分：父母的最終權限邊界</h3>
+                    <p class="text-gray-700 mb-2">對於直系血親卑親屬（子女）：特留分是其應繼份的 **1/2**。</p>
+                    <p class="text-sm text-red-600">這意味著，您只能透過遺囑將其份額降到此底線，**無法完全剝奪**，除非有**謀殺、重大侮辱或虐待**等法律規定的事由並能**舉證**。</p>
+                </div>
+
+                <div class="mb-8 p-6 rounded-xl tip-box">
+                    <h3 class="text-xl font-semibold text-green-700 mb-3">不動產繼承的「房地合一稅」陷阱</h3>
+                    <p class="text-gray-700 mb-2">
+                        雖然繼承房產的遺產稅是以**低公告現值**計稅（節小稅），但若繼承人**短期內 (2 年內)**出售，獲利部分需以繼承時的低成本計算，可能面臨**最高 45%** 的房地合一稅。
+                    </p>
+                    <p class="text-sm text-green-600 mt-2">👉 **規劃重點：** 必須提供足夠的現金流（保險金），讓繼承人可以安心持有超過 5 年甚至 10 年，等待稅率降至 20% 或 15%。</p>
+                </div>
+            </div>
+
+            <!-- 第六章：行動清單 -->
+            <div class="chapter" id="action">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 border-b-4 pb-2 border-indigo-200">
+                    6. 聚火成炬：不可拖延的行動清單
+                </h2>
+                
+                <p class="text-lg text-gray-700 mb-6">您已成為家族的首席設計師。請將以下行動，視為您對家族願景的最終承諾：</p>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl shadow-md bg-indigo-100 border-l-4 border-indigo-600">
+                        <h4 class="text-xl font-bold text-indigo-800">✅ 行動一：流動性危機盤點</h4>
+                        <p class="text-gray-600 mt-1">整理所有保單，立即確認：**受益人**是否為指定人？**保額**是否足以支付不動產預估的遺產稅？</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl shadow-md bg-indigo-100 border-l-4 border-indigo-600">
+                        <h4 class="text-xl font-bold text-indigo-800">✅ 行動二：特留分邊界設計</h4>
+                        <p class="text-gray-600 mt-1">決定針對不認可繼承人的**份額比例**，並開始收集**客觀的法律證據**，準備諮詢律師，起草精確壓縮至特留分的遺囑。</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl shadow-md bg-indigo-100 border-l-4 border-indigo-600">
+                        <h4 class="text-xl font-bold text-indigo-800">✅ 行動三：隱藏贈與修正</h4>
+                        <p class="text-gray-600 mt-1">若子女為保單**要保人**，確保未來保費資金來源是來自於父母每年**244 萬元免稅額**內的贈與現金，以避免實質課稅。</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl shadow-md bg-indigo-100 border-l-4 border-indigo-600">
+                        <h4 class="text-xl font-bold text-indigo-800">✅ 行動四：防敗家條件具體化</h4>
+                        <p class="text-gray-600 mt-1">將您在沙龍中寫下的「未來信件」條件，與專業顧問討論如何轉化為**信託契約中具體、可執行的條款**。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 遺產稅計算器 - 放在最底部以確保腳本能正確運行 -->
+            <div class="p-6 my-8 rounded-xl bg-gray-100 shadow-inner" id="tax-calculator">
+                <h3 class="text-2xl font-bold text-indigo-800 mb-4 text-center">💸 遺產稅簡易計算器</h3>
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-lg shadow-sm">
+                        <span class="font-semibold text-gray-700">遺產總額 (NT$):</span>
+                        <input type="number" class="calc-input text-right border p-2 rounded-md w-full sm:w-1/3 mt-1 sm:mt-0" id="totalAssets" value="30000000" oninput="calculateTax()">
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-lg shadow-sm">
+                        <span class="font-semibold text-gray-700">可計入的扣除額 (NT$):</span>
+                        <input type="number" class="calc-input text-right border p-2 rounded-md w-full sm:w-1/3 mt-1 sm:mt-0" id="deduction" value="8000000" oninput="calculateTax()">
+                    </div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-lg shadow-sm">
+                        <span class="font-semibold text-gray-700">基本免稅額 (NT$):</span>
+                        <input type="number" class="calc-input text-right border p-2 rounded-md w-full sm:w-1/3 mt-1 sm:mt-0 bg-gray-200" id="exemption" value="13330000" readonly>
+                    </div>
+                </div>
+                <div class="calc-result mt-6 p-4 rounded-xl text-center text-white text-xl font-extrabold bg-indigo-600 shadow-lg" id="result">
+                    應納遺產稅淨額：NT$ 0
+                </div>
+            </div>
+        </div>
+
+        <div class="footer bg-gray-800 text-white p-6 text-center rounded-b-xl">
+            <p>本文件內容僅供參考，不構成任何投資或稅務建議。具體規劃請諮詢專業律師或會計師。</p>
+            <p class="mt-2 text-sm opacity-60">© 2025 家族財富傳承設計</p>
+        </div>
+    </div>
+
+    <script>
+        // 導航功能：顯示選定的章節並高亮導航項
+        function showChapter(chapterId, element) {
+            const chapters = document.querySelectorAll('.chapter');
+            chapters.forEach(chap => chap.classList.remove('active'));
+            document.getElementById(chapterId).classList.add('active');
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                // 首次加載時，如果沒有點擊事件，預設激活第一個章節
+                document.querySelector('.nav-item').classList.add('active');
+            }
+        }
+
+        // 遺產稅計算功能
+        function calculateTax() {
+            const totalAssets = parseFloat(document.getElementById('totalAssets').value) || 0;
+            const exemption = parseFloat(document.getElementById('exemption').value) || 13330000; // 2025年基本免稅額
+            const deduction = parseFloat(document.getElementById('deduction').value) || 0;
+            
+            // 計算課稅遺產淨額
+            let netTaxableEstate = totalAssets - exemption - deduction;
+            
+            let taxPayable = 0;
+            let taxRate = 0;
+            let cumulativeDifference = 0;
+            
+            if (netTaxableEstate <= 0) {
+                taxPayable = 0;
+            } else if (netTaxableEstate <= 50000000) {
+                taxRate = 0.10; // 10%
+                cumulativeDifference = 0;
+            } else if (netTaxableEstate <= 100000000) {
+                taxRate = 0.15; // 15%
+                cumulativeDifference = 2500000; // 50,000,000 * (15% - 10%)
+            } else {
+                taxRate = 0.20; // 20%
+                cumulativeDifference = 7500000; // 2,500,000 + 50,000,000 * (20% - 15%)
+            }
+            
+            if (netTaxableEstate > 0) {
+                taxPayable = (netTaxableEstate * taxRate) - cumulativeDifference;
+            }
+
+            const resultElement = document.getElementById('result');
+            
+            if (taxPayable < 0) {
+                taxPayable = 0; // 稅額不可能為負
+            }
+
+            // 格式化為新台幣金額
+            const formattedTax = new Intl.NumberFormat('zh-TW', {
+                style: 'currency',
+                currency: 'TWD',
+                minimumFractionDigits: 0
+            }).format(taxPayable);
+            
+            if (netTaxableEstate <= 0) {
+                 resultElement.innerHTML = `應納遺產稅淨額：NT$ 0 (無須繳稅)`;
+                 resultElement.classList.add('bg-green-600');
+                 resultElement.classList.remove('bg-red-600');
+            } else {
+                 resultElement.innerHTML = `應納遺產稅淨額：${formattedTax} (稅率 ${taxRate * 100}%)`;
+                 resultElement.classList.remove('bg-green-600');
+                 resultElement.classList.add('bg-red-600');
+            }
+        }
+
+        // 頁面加載完成後執行
+        window.onload = function() {
+            showChapter('basic', document.querySelector('.nav-item'));
+            calculateTax();
+        };
+    </script>
+</body>
+</html>
